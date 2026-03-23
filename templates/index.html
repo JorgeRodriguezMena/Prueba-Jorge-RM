@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV a Excel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-icon">📊</div>
+      <h1>Conversor CSV a Excel</h1>
+      <p class="subtitle">Sube tu archivo CSV y descárgalo como un Excel con formato profesional</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+            <span class="alert-icon">{% if category == 'error' %}⚠️{% else %}✅{% endif %}</span>
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <main class="card">
+      <form id="upload-form" action="/convert" method="post" enctype="multipart/form-data">
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-zone-icon">📂</div>
+          <p class="drop-zone-text">Arrastra y suelta tu archivo CSV aquí</p>
+          <p class="drop-zone-hint">o</p>
+          <label class="btn btn-outline" for="file-input">Seleccionar archivo</label>
+          <input
+            id="file-input"
+            type="file"
+            name="file"
+            accept=".csv"
+            class="file-input"
+            required
+          />
+          <p class="file-info" id="file-info">Ningún archivo seleccionado</p>
+        </div>
+
+        <div class="requirements">
+          <h3>Requisitos del archivo</h3>
+          <ul>
+            <li>Formato: <strong>.CSV</strong></li>
+            <li>Tamaño máximo: <strong>10 MB</strong></li>
+            <li>Codificación: <strong>UTF-8 o Latin-1</strong></li>
+            <li>Delimitadores soportados: <strong>coma, punto y coma, tabulación, pipe</strong></li>
+          </ul>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="convert-btn" disabled>
+          <span class="btn-icon">⬇️</span> Convertir y Descargar Excel
+        </button>
+      </form>
+    </main>
+
+    <section class="features">
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Formato profesional</h3>
+        <p>Encabezados resaltados, filas alternadas y bordes definidos para mayor legibilidad</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Filtros automáticos</h3>
+        <p>Filtros y panel congelado en el encabezado para facilitar la navegación</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📐</div>
+        <h3>Columnas ajustadas</h3>
+        <p>El ancho de cada columna se ajusta automáticamente al contenido</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Conversor CSV a Excel &mdash; Prueba Jorge RM</p>
+    </footer>
+  </div>
+
+  <div class="spinner-overlay" id="spinner">
+    <div class="spinner"></div>
+    <p>Convirtiendo archivo…</p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
